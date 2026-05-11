@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>职场 AI 办公工作台｜材料·纪要·流程·协作</title>
+  <meta name="description" content="职场 AI 办公工作台：材料写作、会议纪要、表格数据、PPT 汇报、协作与自动化工具一站式入口。支持分类、搜索、收藏、最近使用与模板/话术库；纯前端单页可直接部署。" />
+  <meta property="og:title" content="职场 AI 办公工作台" />
+  <meta property="og:description" content="材料写作、会议纪要、表格数据、PPT 汇报、协作与自动化工具一站式入口。支持分类、搜索、收藏、最近使用与模板/话术库。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --paper:#ffffff;
+      --paper2:#fbfcff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:rgba(17,24,39,.10);
+      --shadow: 0 16px 42px rgba(17,24,39,.10);
+      --shadow2: 0 22px 70px rgba(17,24,39,.12);
+      --radius: 18px;
+      --blue:#2563eb;
+      --cyan:#06b6d4;
+      --lime:#22c55e;
+      --amber:#f59e0b;
+      --rose:#f43f5e;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height:1.55;
+      background:
+        radial-gradient(900px 540px at 8% 0%, rgba(37,99,235,.16), transparent 60%),
+        radial-gradient(760px 440px at 92% 4%, rgba(6,182,212,.12), transparent 60%),
+        radial-gradient(740px 520px at 50% 98%, rgba(34,197,94,.10), transparent 58%),
+        linear-gradient(180deg, var(--paper2), var(--bg));
+    }
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+    .shell{max-width:1240px;margin:0 auto;padding:14px}
+
+    .header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(246,247,251,.74);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner{
+      max-width:1240px;
+      margin:0 auto;
+      padding: 12px 18px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 280px;
+    }
+    .logo{
+      width:38px;height:38px;border-radius:16px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.46), transparent 60%),
+        linear-gradient(135deg, rgba(37,99,235,1), rgba(6,182,212,.88));
+      box-shadow: 0 16px 36px rgba(37,99,235,.20);
+    }
+    .brand-text{display:flex;flex-direction:column;line-height:1.1}
+    .brand-title{font-weight:950;letter-spacing:.2px}
+    .brand-sub{margin-top:2px;color:var(--muted);font-size:12px}
+
+    .topnav{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      flex: 1;
+      min-width: 0;
+    }
+    .topnav a{
+      font-size:12.5px;
+      color: rgba(17,24,39,.78);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.70);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .topnav a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(37,99,235,.26);
+      background: rgba(255,255,255,.88);
+    }
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:1px solid rgba(17,24,39,.12);
+      background: rgba(255,255,255,.76);
+      color: rgba(17,24,39,.92);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.22); background: rgba(255,255,255,.92)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(37,99,235,1), rgba(6,182,212,.94));
+      border-color: rgba(37,99,235,.28);
+      color: #fff;
+      font-weight: 850;
+    }
+    .btn.ghost{background:transparent}
+
+    .hero{
+      margin-top:12px;
+      border-radius: 24px;
+      border: 1px solid rgba(17,24,39,.10);
+      background:
+        radial-gradient(860px 380px at 10% 12%, rgba(37,99,235,.28), transparent 60%),
+        radial-gradient(760px 360px at 88% 12%, rgba(6,182,212,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.76));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .hero-inner{
+      padding: 14px 14px 16px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .hero-left{
+      border-radius: 20px;
+      border: 1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.70);
+      padding: 14px;
+    }
+    .hero-title{
+      margin:0;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing:.2px;
+    }
+    .hero-sub{
+      margin:8px 0 0;
+      font-size: 12.8px;
+      color: rgba(17,24,39,.72);
+      line-height:1.65;
+    }
+    .search{
+      margin-top: 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.12);
+      background: rgba(255,255,255,.90);
+      box-shadow: 0 16px 44px rgba(17,24,39,.08);
+    }
+    .search svg{opacity:.90;color: rgba(17,24,39,.76)}
+    .search input{
+      flex:1;
+      border:0;
+      outline:0;
+      background:transparent;
+      color: rgba(17,24,39,.92);
+      font-size: 14px;
+    }
+    .search input::placeholder{color: rgba(107,114,128,.86)}
+    .hero-links{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .hero-links a{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.78);
+      color: rgba(17,24,39,.78);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .hero-links a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(6,182,212,.22);
+      background: rgba(255,255,255,.92);
+    }
+    .hero-right{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      gap: 12px;
+    }
+    .statbox{
+      border-radius: 20px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.72);
+      padding: 12px;
+      box-shadow: 0 10px 30px rgba(17,24,39,.06);
+      display:grid;
+      gap:10px;
+    }
+    .stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .stat-top b{font-weight:950}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.80);
+      font-size: 12px;
+      color: rgba(17,24,39,.74);
+      user-select:none;
+    }
+    .pill b{color: rgba(17,24,39,.92)}
+    .stat-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:10px;
+    }
+    .metric{
+      border-radius: 16px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.86);
+      padding: 10px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-height: 66px;
+    }
+    .metric span{font-size:12px;color: rgba(17,24,39,.70)}
+    .metric b{font-size:16px;font-weight:950}
+    .metric i{font-style:normal;font-size:11px;color: rgba(37,99,235,.86)}
+
+    .quickbar{
+      border-radius: 20px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.72);
+      padding: 12px;
+      display:grid;
+      gap:10px;
+    }
+    .quickbar-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .quickbar-title{font-weight:950}
+    .qtools{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap:10px;
+    }
+    .qtool{
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.84);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      min-height: 74px;
+    }
+    .qtool:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.22); box-shadow: 0 14px 30px rgba(17,24,39,.10)}
+    .qico{
+      width: 34px;height: 34px;border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(6,182,212,.12));
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(29,78,216,.96);
+    }
+    .qname{font-size:12px;color: rgba(17,24,39,.78);line-height:1.25}
+
+    .layout{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .panel{
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(17,24,39,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel.pad{padding: 12px}
+    .side{
+      position: sticky;
+      top: 84px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .side h3{margin:0;font-size:13px;font-weight:950}
+    .side p{margin:6px 0 0;color: rgba(107,114,128,.90);font-size:12.5px;line-height:1.65}
+    .side-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .mini{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.12);
+      background: rgba(255,255,255,.86);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      color: rgba(17,24,39,.90);
+    }
+    .mini:hover{transform: translateY(-1px); border-color: rgba(6,182,212,.22); background: rgba(255,255,255,.94)}
+    .mini.primary{background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.20)}
+    .list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .cat-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.88);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .cat-item:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.20); box-shadow: 0 12px 24px rgba(17,24,39,.08)}
+    .cat-item.active{border-color: rgba(6,182,212,.24); box-shadow: 0 12px 24px rgba(6,182,212,.12)}
+    .cat-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .cat-badge{
+      width: 28px;height: 28px;border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(6,182,212,.12));
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(29,78,216,.96);
+    }
+    .cat-name{font-size:12.5px;font-weight:850;color: rgba(17,24,39,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cat-num{font-size:12px;color: rgba(107,114,128,.88)}
+
+    .main{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .spot{
+      border-radius: 20px;
+      overflow:hidden;
+    }
+    .spot-head{
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.92);
+    }
+    .spot-head b{font-weight:950}
+    .segrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .seg{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.84);
+      font-size: 12px;
+      cursor:pointer;
+      user-select:none;
+      color: rgba(17,24,39,.76);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .seg:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.20); background: rgba(255,255,255,.94)}
+    .seg.active{background: rgba(6,182,212,.12); border-color: rgba(6,182,212,.22); color: rgba(17,24,39,.88)}
+    .spot-desc{font-size:12px;color: rgba(107,114,128,.90);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .spot-body{padding: 12px;background: rgba(255,255,255,.84)}
+    .spot-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .spot-card{
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.88);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex;
+      gap: 12px;
+      min-height: 90px;
+      align-items:flex-start;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .spot-card:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.18); box-shadow: 0 14px 30px rgba(17,24,39,.10)}
+    .sico{
+      width: 44px;height: 44px;border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(6,182,212,.12));
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+      flex: 0 0 auto;
+      color: rgba(29,78,216,.96);
+    }
+    .sico img{width:100%;height:100%;object-fit:cover;display:block}
+    .sico svg{width:22px;height:22px}
+    .stext{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .sname{font-weight:950;font-size:13px;line-height:1.2;color: rgba(17,24,39,.92)}
+    .ssub{font-size:12px;line-height:1.35;color: rgba(107,114,128,.94)}
+    .hint{margin-top:10px;font-size:12px;color: rgba(107,114,128,.92)}
+
+    .filters{
+      border-radius: 20px;
+      overflow:hidden;
+    }
+    .filters-head{
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.92);
+    }
+    .filters-head b{font-weight:950}
+    .tabs{
+      display:flex;
+      gap: 8px;
+      padding: 10px 12px;
+      overflow-x:auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(255,255,255,.86);
+    }
+    .tab{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.90);
+      font-size: 12px;
+      cursor:pointer;
+      user-select:none;
+      color: rgba(17,24,39,.78);
+      white-space: nowrap;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .tab:hover{transform: translateY(-1px); border-color: rgba(6,182,212,.22)}
+    .tab.active{background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.20); color: rgba(17,24,39,.90)}
+
+    .grid{
+      padding: 12px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: rgba(255,255,255,.84);
+    }
+    .card{
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      border-radius: var(--radius);
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 160px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(6,182,212,.20); box-shadow: 0 14px 28px rgba(17,24,39,.10)}
+    .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .ctitle{margin:0;font-weight:950;font-size:13.5px}
+    .cdesc{margin:0;color: rgba(107,114,128,.94);font-size:12.5px;line-height:1.6}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{
+      font-size:11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.86);
+      color: rgba(17,24,39,.70);
+    }
+    .card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
+    .star{
+      width: 34px;height:34px;border-radius:999px;
+      border: 1px solid rgba(17,24,39,.12);
+      background: rgba(255,255,255,.90);
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition: border-color .12s ease, background .12s ease;
+    }
+    .star[aria-pressed="true"]{border-color: rgba(37,99,235,.22); background: rgba(37,99,235,.10)}
+
+    .feed{
+      grid-column: 1 / -1;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 14px 30px rgba(17,24,39,.10);
+    }
+    .feed-inner{padding: 12px}
+    .feed-title{font-weight:950}
+    .feed-desc{margin-top:6px;color: rgba(107,114,128,.94);font-size:12.5px;line-height:1.6}
+
+    .sections{margin-top: 14px;display:grid;gap:12px}
+    .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .section-title{margin:0;font-size:14px;font-weight:950}
+    .section-sub{margin:4px 0 0;color: rgba(107,114,128,.96);font-size:12.5px;line-height:1.65}
+    .tmpl-grid{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:12px;
+    }
+    .tmpl-card{
+      border:1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.92);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 170px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .tmpl-card:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.18); box-shadow: 0 14px 28px rgba(17,24,39,.10)}
+    .tmpl-title{margin:0;font-weight:950;font-size:13px}
+    .tmpl-desc{margin:0;color: rgba(107,114,128,.96);font-size:12.5px;line-height:1.65}
+    .tmpl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+    .footer{
+      margin: 18px 0 32px;
+      padding: 14px 16px;
+      border-top: 1px solid rgba(17,24,39,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      color: rgba(107,114,128,.96);
+      font-size: 12.5px;
+    }
+    .footer a{color: rgba(107,114,128,.96)}
+    .footer a:hover{color: rgba(17,24,39,.92)}
+    .divider{width:1px;height:12px;background: rgba(17,24,39,.12)}
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      background: rgba(17,24,39,.92);
+      border: 1px solid rgba(17,24,39,.18);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.96);
+      box-shadow: var(--shadow2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 70;
+      max-width: calc(100vw - 24px);
+      text-align:center;
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-6px)}
+
+    .float{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 65;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .fab{
+      border-radius: 999px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(37,99,235,1), rgba(6,182,212,.94));
+      color: #fff;
+      border: 1px solid rgba(37,99,235,.32);
+      box-shadow: 0 18px 40px rgba(37,99,235,.18);
+      cursor:pointer;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      font-weight:850;
+      transition: transform .12s ease;
+    }
+    .fab:hover{transform: translateY(-1px)}
+    .fab.secondary{
+      background: rgba(255,255,255,.88);
+      color: rgba(17,24,39,.90);
+      border-color: rgba(17,24,39,.12);
+      box-shadow: var(--shadow);
+      font-weight:700;
+    }
+
+    @media (max-width: 1080px){
+      .hero-inner{grid-template-columns: 1fr}
+      .layout{grid-template-columns: 1fr}
+      .side{position: static}
+      .spot-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .grid{grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .tmpl-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}
+    }
+    @media (max-width: 560px){
+      .header-inner{flex-wrap:wrap}
+      .brand{width:100%;min-width:0}
+      .topnav{width:100%;justify-content:flex-start}
+      .header-actions{width:100%;justify-content:flex-end}
+      .qtools{grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .spot-grid{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .tmpl-grid{grid-template-columns: 1fr}
+      .float{right: 12px; bottom: 12px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title">职场 AI 办公工作台</div>
+          <div class="brand-sub">材料 · 纪要 · 汇报 · 协作 · 自动化</div>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="工作台导航">
+        <a href="#workspace" data-event="oa3_nav_workspace">工作区</a>
+        <a href="#tools" data-event="oa3_nav_tools">工具库</a>
+        <a href="#playbook" data-event="oa3_nav_playbook">模板/话术</a>
+        <a href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_nav_1bgp">部署推荐</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn ghost" id="toggleFav" type="button" data-event="oa3_toggle_fav">只看收藏</button>
+        <button class="btn primary" id="goHost" type="button" data-event="oa3_go_host">部署选型</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="workspace" aria-label="工作区">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1 class="hero-title">把“交付”做成流程</h1>
+          <p class="hero-sub">这里收录高频办公入口：写材料、做台账、产出 PPT、开会纪要、跨部门协作与自动化。支持分类/搜索/收藏/最近使用，并附模板与邮件话术。</p>
+
+          <div class="search" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" opacity=".95"/>
+              <path d="M16.2 16.2 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+            </svg>
+            <input id="search" type="text" autocomplete="off" placeholder="搜索：周报 / 纪要 / PPT / 表格 / 自动化 / PDF …" />
+          </div>
+
+          <div class="hero-links" aria-label="快捷入口">
+            <a href="#tools" data-event="oa3_hero_tools">去工具库</a>
+            <a href="#playbook" data-event="oa3_hero_playbook">模板/话术</a>
+            <a href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_hero_1bgp">1bgp 服务器</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="statbox" aria-label="统计">
+            <div class="stat-top">
+              <b>当前视图</b>
+              <span class="pill">分类：<b id="catCount">0</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="metric">
+                <span>当前分类</span>
+                <b id="activeCat">全部</b>
+                <i>可切换</i>
+              </div>
+              <div class="metric">
+                <span>匹配结果</span>
+                <b id="matchCount">0</b>
+                <i>随搜索变化</i>
+              </div>
+              <div class="metric">
+                <span>收藏数量</span>
+                <b id="favCount">0</b>
+                <i>本地保存</i>
+              </div>
+            </div>
+          </div>
+
+          <div class="quickbar" aria-label="快速任务">
+            <div class="quickbar-head">
+              <div class="quickbar-title">快速任务</div>
+              <span class="pill">工具：<b id="toolCount">0</b></span>
+            </div>
+            <div class="qtools" id="quickTools" aria-label="快速任务按钮"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout" id="tools">
+      <aside class="side">
+        <section class="panel pad" aria-label="侧栏推荐">
+          <h3>1bgp.com 部署推荐</h3>
+          <p>适合部署知识库、协作系统、自动化任务与内部工具：云/物理机可选，资源可弹性扩。</p>
+          <div class="side-actions">
+            <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_side_1bgp_primary">查看方案</a>
+            <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_side_1bgp_secondary">进入官网</a>
+          </div>
+        </section>
+
+        <section class="panel pad" aria-label="分类列表">
+          <h3>分类</h3>
+          <p>左侧快速切换分类；主区也支持横向标签筛选。</p>
+          <div class="list" id="catList"></div>
+        </section>
+      </aside>
+
+      <section class="main">
+        <section class="panel spot" aria-label="聚光灯">
+          <div class="spot-head">
+            <div>
+              <b>聚光灯</b>
+              <div class="spot-desc" id="spotDesc">挑选高频入口 + 最近使用，适合日常办公快速打开。</div>
+            </div>
+            <div class="segrow" role="tablist" aria-label="聚光灯切换">
+              <button class="seg active" type="button" data-spot="spot" data-event="oa3_spot_spot" aria-selected="true">常用</button>
+              <button class="seg" type="button" data-spot="recent" data-event="oa3_spot_recent" aria-selected="false">最近</button>
+            </div>
+          </div>
+          <div class="spot-body">
+            <div class="spot-grid" id="spotGrid" aria-label="聚光灯列表"></div>
+            <div class="hint" id="spotHint" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="panel filters" aria-label="筛选与列表">
+          <div class="filters-head">
+            <b>工具库</b>
+            <span class="pill">视图：<b id="viewLabel">全部</b></span>
+          </div>
+          <div class="tabs" id="catTabs" role="tablist" aria-label="分类标签"></div>
+          <div class="grid" id="toolGrid" aria-live="polite"></div>
+        </section>
+      </section>
+    </section>
+
+    <section class="sections" id="playbook" aria-label="模板与话术">
+      <section class="panel pad">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">模板库</h2>
+            <p class="section-sub">把输出写成模板：让同类任务“复制粘贴就能用”。</p>
+          </div>
+        </div>
+        <div class="tmpl-grid" id="tmplGrid" aria-label="模板卡片"></div>
+      </section>
+
+      <section class="panel pad">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">邮件话术</h2>
+            <p class="section-sub">对上汇报、对外沟通、跨部门推进：用“结论 + 行动项”提高响应率。</p>
+          </div>
+        </div>
+        <div class="tmpl-grid" id="mailGrid" aria-label="邮件话术卡片"></div>
+      </section>
+
+      <section class="panel pad">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">信息流位</h2>
+            <p class="section-sub">站内留一块可替换的运营位，方便后续投放与联动。</p>
+          </div>
+        </div>
+        <div class="feed">
+          <div class="feed-inner">
+            <div class="feed-title">1bgp.com 云服务器 / 物理服务器</div>
+            <div class="feed-desc">适合部署知识库、自动化任务与内部工具；从测试到上线按需扩容。可用来跑文档站、工单系统、数据看板、定时任务等。</div>
+            <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_feed_primary">了解方案</a>
+              <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_feed_secondary">进入官网</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="footer">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>© <span id="year"></span> 职场 AI 办公工作台</span>
+        <span class="divider" aria-hidden="true"></span>
+        <a href="#" id="disclaimer" data-event="oa3_disclaimer">使用说明</a>
+        <span class="divider" aria-hidden="true"></span>
+        <a href="#" id="privacy" data-event="oa3_privacy">隐私说明</a>
+      </div>
+      <div>收藏/最近使用仅保存在你的浏览器本地。</div>
+    </div>
+  </main>
+
+  <div class="float">
+    <a class="fab" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_fab_1bgp">打开 1bgp 官网</a>
+    <button class="fab secondary" id="backTop" type="button" data-event="oa3_back_top">回到顶部</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LS_FAV = "office3:favs";
+    const LS_RECENT = "office3:recent";
+
+    const tools = [
+      { name: "ChatGPT", desc: "材料写作、改稿、提炼要点与生成清单。", url: "https://chat.openai.com", cat: "对话/助手", tags: ["写作","总结","清单"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fchat.openai.com&v=9" },
+      { name: "Kimi", desc: "长文阅读与总结，适合会议材料与资料整理。", url: "https://kimi.moonshot.cn", cat: "对话/助手", tags: ["长文","总结","中文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fkimi.moonshot.cn&v=9" },
+      { name: "DeepSeek", desc: "推理强，适合结构化输出与复杂拆解。", url: "https://chat.deepseek.com", cat: "对话/助手", tags: ["推理","结构化","中文"], icon: "https://www.aig123.com/wp-content/uploads/2024/05/deepseek.png" },
+      { name: "通义千问", desc: "通用对话与创作助手，适合写作与问答。", url: "https://tongyi.aliyun.com", cat: "对话/助手", tags: ["中文","通用","办公"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftongyi.aliyun.com&v=9" },
+      { name: "文心一言", desc: "中文写作与问答入口，适合材料撰写。", url: "https://yiyan.baidu.com", cat: "对话/助手", tags: ["中文","写作","问答"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fyiyan.baidu.com&v=9" },
+      { name: "豆包", desc: "日常办公写作与灵感生成入口。", url: "https://www.doubao.com", cat: "对话/助手", tags: ["中文","润色","办公"], icon: "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/web/static/image/OnboardingAvatar.bb1504ee.webp" },
+      { name: "腾讯元宝", desc: "腾讯 AI 助手入口，适合搜索、解析与创作。", url: "https://yuanbao.tencent.com", cat: "对话/助手", tags: ["腾讯","中文","办公"], icon: "https://www.aig123.com/wp-content/uploads/2024/05/yuanbao.png" },
+      { name: "夸克AI", desc: "搜索与内容辅助入口，适合资料收集与快速写作。", url: "https://www.quark.cn", cat: "对话/助手", tags: ["搜索","资料","效率"], icon: "https://www.aig123.com/wp-content/uploads/2024/05/kuake.png" },
+      { name: "Perplexity", desc: "检索问答带引用，适合快速查资料。", url: "https://www.perplexity.ai", cat: "对话/助手", tags: ["检索","引用","速查"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.perplexity.ai&v=9" },
+      { name: "Gemini", desc: "多模态能力强，适合图文理解与问答。", url: "https://gemini.google.com", cat: "对话/助手", tags: ["多模态","资料","问答"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgemini.google.com&v=9" },
+      { name: "Poe", desc: "多模型对话聚合平台，适合对比不同模型输出。", url: "https://poe.com", cat: "对话/助手", tags: ["多模型","聚合","对比"], icon: "https://www.aig123.com/favicon/get.php?url=https://poe.com" },
+
+      { name: "Notion AI", desc: "知识库 + 写作一体化，适合沉淀 SOP 与复盘。", url: "https://www.notion.so/product/ai", cat: "知识库/文档", tags: ["SOP","协作","复盘"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.notion.so&v=9" },
+      { name: "Notion", desc: "文档 + 数据库一体化，适合项目与知识管理。", url: "https://www.notion.so", cat: "知识库/文档", tags: ["数据库","协作","管理"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.notion.so&v=9" },
+      { name: "Confluence", desc: "团队知识库与文档协作，适合规范沉淀。", url: "https://www.atlassian.com/software/confluence", cat: "知识库/文档", tags: ["知识库","协作","记录"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.atlassian.com%2Fsoftware%2Fconfluence&v=9" },
+      { name: "Obsidian", desc: "本地知识库与双链笔记，适合长期沉淀。", url: "https://obsidian.md", cat: "知识库/文档", tags: ["笔记","本地","检索"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fobsidian.md&v=9" },
+
+      { name: "飞书文档", desc: "在线文档与协作套件，适合团队协同编辑。", url: "https://www.feishu.cn", cat: "协作/团队", tags: ["协作","文档","团队"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.feishu.cn&v=9" },
+      { name: "钉钉", desc: "企业协作与流程入口，适合组织沟通。", url: "https://www.dingtalk.com", cat: "协作/团队", tags: ["企业","协作","流程"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.dingtalk.com&v=9" },
+      { name: "企业微信", desc: "企业沟通与客户联络，适合组织协作。", url: "https://work.weixin.qq.com", cat: "协作/团队", tags: ["企业","沟通","客户"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwork.weixin.qq.com&v=9" },
+      { name: "Slack", desc: "团队沟通工具，适合跨团队协作与集成通知。", url: "https://slack.com", cat: "协作/团队", tags: ["沟通","集成","团队"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fslack.com&v=9" },
+      { name: "Microsoft Teams", desc: "微软协作套件，适合会议、聊天与文件协作。", url: "https://www.microsoft.com/microsoft-teams", cat: "协作/团队", tags: ["会议","协作","微软"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.microsoft.com%2Fmicrosoft-teams&v=9" },
+      { name: "Miro", desc: "在线白板协作，适合头脑风暴与共创。", url: "https://miro.com", cat: "协作/团队", tags: ["白板","协作","共创"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fmiro.com&v=9" },
+      { name: "XMind", desc: "思维导图工具，适合会议讨论与结构整理。", url: "https://xmind.app", cat: "协作/团队", tags: ["思维导图","结构","整理"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fxmind.app&v=9" },
+      { name: "ProcessOn", desc: "在线流程图与作图工具，适合流程梳理与分享。", url: "https://www.processon.com", cat: "协作/团队", tags: ["流程图","作图","在线"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.processon.com&v=9" },
+      { name: "Excalidraw", desc: "手绘风图表，适合快速表达与分享。", url: "https://excalidraw.com", cat: "协作/团队", tags: ["图表","手绘","快速"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fexcalidraw.com&v=9" },
+
+      { name: "腾讯会议", desc: "视频会议工具，适合国内会议场景。", url: "https://meeting.tencent.com", cat: "会议/纪要", tags: ["会议","国内","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fmeeting.tencent.com&v=9" },
+      { name: "Zoom", desc: "视频会议工具，适合外部会议与远程协作。", url: "https://zoom.us", cat: "会议/纪要", tags: ["会议","远程","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fzoom.us&v=9" },
+      { name: "Google Meet", desc: "会议工具，适合外部沟通与日历协作。", url: "https://meet.google.com", cat: "会议/纪要", tags: ["会议","日历","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fmeet.google.com&v=9" },
+      { name: "Otter.ai", desc: "会议转写与纪要，适合英文会议记录。", url: "https://otter.ai", cat: "会议/纪要", tags: ["转写","纪要","英文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fotter.ai&v=9" },
+      { name: "Fireflies.ai", desc: "自动会议记录与要点提取，适合会议复盘。", url: "https://fireflies.ai", cat: "会议/纪要", tags: ["纪要","要点","自动"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ffireflies.ai&v=9" },
+      { name: "Whisper", desc: "语音转文字能力（开源项目），适合做转写流程。", url: "https://github.com/openai/whisper", cat: "会议/纪要", tags: ["转写","开源","语音"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgithub.com%2Fopenai%2Fwhisper&v=9" },
+
+      { name: "Microsoft Word", desc: "正式材料与长文编辑，适合可控排版。", url: "https://www.microsoft.com/microsoft-365/word", cat: "写作/文档", tags: ["文档","排版","微软"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.microsoft.com%2Fmicrosoft-365%2Fword&v=9" },
+      { name: "Google Docs", desc: "在线文档协作，适合同步编辑与评论。", url: "https://docs.google.com/document", cat: "写作/文档", tags: ["文档","协作","在线"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdocs.google.com%2Fdocument&v=9" },
+      { name: "WPS", desc: "办公套件，适合文档/表格/PPT 处理。", url: "https://www.wps.cn", cat: "写作/文档", tags: ["办公套件","中文","常用"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.wps.cn&v=9" },
+      { name: "Grammarly", desc: "英文润色与纠错，适合邮件与报告。", url: "https://www.grammarly.com", cat: "写作/文档", tags: ["英文","润色","纠错"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.grammarly.com&v=9" },
+      { name: "QuillBot", desc: "英文改写与多版本输出，适合邮件与文案润色。", url: "https://quillbot.com", cat: "写作/文档", tags: ["改写","英文","多版本"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fquillbot.com&v=9" },
+      { name: "Hemingway", desc: "英文可读性优化，让表达更清晰。", url: "https://hemingwayapp.com", cat: "写作/文档", tags: ["可读性","简化","英文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fhemingwayapp.com&v=9" },
+
+      { name: "Microsoft Excel", desc: "表格与数据分析工具，适合报表与分析。", url: "https://www.microsoft.com/microsoft-365/excel", cat: "表格/数据", tags: ["表格","报表","分析"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.microsoft.com%2Fmicrosoft-365%2Fexcel&v=9" },
+      { name: "Google Sheets", desc: "在线表格协作，适合共享台账与协同更新。", url: "https://docs.google.com/spreadsheets", cat: "表格/数据", tags: ["在线","协作","表格"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdocs.google.com%2Fspreadsheets&v=9" },
+      { name: "Airtable", desc: "表格数据库，适合内容库、项目台账与轻应用。", url: "https://airtable.com", cat: "表格/数据", tags: ["数据库","内容库","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fairtable.com&v=9" },
+      { name: "Lark Base", desc: "多维表格，适合台账、轻应用与内部系统。", url: "https://www.feishu.cn/product/base", cat: "表格/数据", tags: ["多维表格","轻应用","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.feishu.cn%2Fproduct%2Fbase&v=9" },
+      { name: "Power BI", desc: "BI 工具，适合数据建模与管理层报表。", url: "https://powerbi.microsoft.com", cat: "表格/数据", tags: ["BI","报表","微软"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fpowerbi.microsoft.com&v=9" },
+      { name: "Looker Studio", desc: "数据报表与可视化，适合管理层汇报。", url: "https://lookerstudio.google.com", cat: "表格/数据", tags: ["报表","可视化","汇报"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Flookerstudio.google.com&v=9" },
+      { name: "Metabase", desc: "BI 看板与查询，适合数据可视化与分析。", url: "https://www.metabase.com", cat: "表格/数据", tags: ["BI","看板","查询"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.metabase.com&v=9" },
+
+      { name: "Microsoft PowerPoint", desc: "正式汇报与路演，适合可控排版。", url: "https://www.microsoft.com/microsoft-365/powerpoint", cat: "PPT/汇报", tags: ["PPT","汇报","微软"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.microsoft.com%2Fmicrosoft-365%2Fpowerpoint&v=9" },
+      { name: "Google Slides", desc: "在线演示协作，适合多人协作与评论。", url: "https://docs.google.com/presentation", cat: "PPT/汇报", tags: ["PPT","协作","在线"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdocs.google.com%2Fpresentation&v=9" },
+      { name: "Gamma", desc: "生成式演示与页面排版，适合快速出稿。", url: "https://gamma.app", cat: "PPT/汇报", tags: ["演示","排版","汇报"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgamma.app&v=9" },
+      { name: "Tome", desc: "故事化演示与页面生成，适合提案与叙事。", url: "https://tome.app", cat: "PPT/汇报", tags: ["提案","演示","故事"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftome.app&v=9" },
+
+      { name: "Canva", desc: "设计模板丰富，适合封面、海报与汇报图表。", url: "https://www.canva.com", cat: "设计/图片", tags: ["模板","设计","海报"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.canva.com&v=9" },
+      { name: "Figma", desc: "协作设计与原型工具，适合流程/页面/组件协作。", url: "https://www.figma.com", cat: "设计/图片", tags: ["UI","原型","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.figma.com&v=9" },
+      { name: "Remove.bg", desc: "一键抠图去背景，适合资料图片处理。", url: "https://www.remove.bg", cat: "设计/图片", tags: ["抠图","素材","处理"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.remove.bg&v=9" },
+      { name: "Midjourney", desc: "高质量图像生成，适合视觉探索与插图。", url: "https://www.midjourney.com", cat: "设计/图片", tags: ["图像","风格","创作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.midjourney.com&v=9" },
+
+      { name: "n8n", desc: "开源自动化工作流，适合自部署与连接系统。", url: "https://n8n.io", cat: "自动化/流程", tags: ["开源","自部署","工作流"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fn8n.io&v=9" },
+      { name: "Zapier", desc: "自动化连接工具，适合无代码快速串联 SaaS。", url: "https://zapier.com", cat: "自动化/流程", tags: ["自动化","集成","无代码"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fzapier.com&v=9" },
+      { name: "Make", desc: "可视化自动化平台，适合流程编排与数据路由。", url: "https://www.make.com", cat: "自动化/流程", tags: ["可视化","路由","集成"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.make.com&v=9" },
+      { name: "IFTTT", desc: "轻量自动化规则，适合个人触发器与快捷流程。", url: "https://ifttt.com", cat: "自动化/流程", tags: ["触发器","规则","轻量"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fifttt.com&v=9" },
+      { name: "Dify", desc: "AI 应用编排与工作流，适合搭建内部助手。", url: "https://dify.ai", cat: "自动化/流程", tags: ["工作流","应用","编排"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdify.ai&v=9" },
+
+      { name: "Tally", desc: "轻量表单，适合报名、留资与信息收集。", url: "https://tally.so", cat: "表单/收集", tags: ["表单","报名","留资"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftally.so&v=9" },
+      { name: "Typeform", desc: "交互式表单，适合调研问卷与线索收集。", url: "https://www.typeform.com", cat: "表单/收集", tags: ["问卷","调研","交互"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.typeform.com&v=9" },
+      { name: "Calendly", desc: "预约排期工具，适合客户会议与日程协调。", url: "https://calendly.com", cat: "表单/收集", tags: ["预约","日程","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcalendly.com&v=9" },
+
+      { name: "Adobe Acrobat", desc: "PDF 编辑与转换，适合合同、资料与扫描件处理。", url: "https://www.adobe.com/acrobat.html", cat: "PDF/扫描", tags: ["PDF","编辑","转换"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.adobe.com%2Facrobat.html&v=9" },
+      { name: "Smallpdf", desc: "在线 PDF 工具箱，适合压缩、合并与转换。", url: "https://smallpdf.com", cat: "PDF/扫描", tags: ["PDF","在线","转换"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fsmallpdf.com&v=9" },
+      { name: "iLovePDF", desc: "在线 PDF 处理，适合合并、拆分与水印。", url: "https://www.ilovepdf.com", cat: "PDF/扫描", tags: ["PDF","合并","拆分"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.ilovepdf.com&v=9" },
+      { name: "DocuSign", desc: "电子签名服务，适合合同签署与审批。", url: "https://www.docusign.com", cat: "PDF/扫描", tags: ["签名","合同","审批"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.docusign.com&v=9" },
+
+      { name: "Todoist", desc: "任务管理工具，适合 GTD 与个人计划执行。", url: "https://todoist.com", cat: "时间/任务", tags: ["任务","GTD","计划"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftodoist.com&v=9" },
+      { name: "Trello", desc: "看板式任务协作，适合项目推进与进度可视化。", url: "https://trello.com", cat: "时间/任务", tags: ["看板","协作","项目"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftrello.com&v=9" },
+      { name: "Asana", desc: "团队项目管理，适合跨部门协作与任务分配。", url: "https://asana.com", cat: "时间/任务", tags: ["项目","协作","任务"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fasana.com&v=9" },
+      { name: "Jira", desc: "需求/缺陷与迭代跟踪，适合研发协作。", url: "https://www.atlassian.com/software/jira", cat: "时间/任务", tags: ["需求","缺陷","迭代"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.atlassian.com%2Fsoftware%2Fjira&v=9" },
+      { name: "Notion Calendar", desc: "日程与任务可视化，适合时间管理与规划。", url: "https://www.notion.so/product/calendar", cat: "时间/任务", tags: ["日程","任务","规划"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.notion.so%2Fproduct%2Fcalendar&v=9" },
+
+      { name: "Google Drive", desc: "文件与协作空间，适合资料沉淀与共享。", url: "https://drive.google.com", cat: "文件/资料", tags: ["文件","共享","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdrive.google.com&v=9" },
+      { name: "OneDrive", desc: "微软云盘，适合 Office 文件协作与同步。", url: "https://onedrive.live.com", cat: "文件/资料", tags: ["云盘","同步","微软"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fonedrive.live.com&v=9" },
+      { name: "Dropbox", desc: "文件同步与共享，适合对外资料交付。", url: "https://www.dropbox.com", cat: "文件/资料", tags: ["文件","共享","同步"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.dropbox.com&v=9" }
+    ];
+
+    const quickTasks = [
+      { name: "写周报", cat: "写作/文档", q: "周报 模板 复盘" },
+      { name: "做纪要", cat: "会议/纪要", q: "会议纪要 行动项 转写" },
+      { name: "做台账", cat: "表格/数据", q: "台账 字段 口径" },
+      { name: "做汇报", cat: "PPT/汇报", q: "PPT 大纲 汇报" },
+      { name: "跨部门", cat: "协作/团队", q: "对齐 会议 议程" },
+      { name: "自动化", cat: "自动化/流程", q: "工作流 自动化 n8n Zapier" },
+      { name: "处理PDF", cat: "PDF/扫描", q: "PDF 合并 转换" },
+      { name: "排任务", cat: "时间/任务", q: "任务 看板 OKR" }
+    ];
+
+    const templates = [
+      {
+        title: "会议纪要（含行动项）",
+        tags: ["纪要","行动项","负责人"],
+        desc: "把转写内容整理成可执行纪要。",
+        text: `你是我的会议秘书。请把以下会议内容整理为纪要，输出格式严格按：\n1) 会议主题\n2) 参会人/角色\n3) 讨论要点（3-7条，按重要性排序）\n4) 决策结论（如无请写“未形成明确结论”）\n5) 行动项清单（负责人/截止时间/依赖/验收标准）\n6) 风险与待确认事项\n会议内容：<<<在此粘贴>>>`
+      },
+      {
+        title: "方案评审（对比决策）",
+        tags: ["方案","评审","对比"],
+        desc: "把多个方案做可量化对比，输出推荐与回滚。",
+        text: `请对以下方案进行评审与对比，输出结构：\n- 背景与目标（1段）\n- 方案A/B/C概述（每个不超过120字）\n- 评估维度：成本、风险、交付周期、扩展性、维护复杂度（打分1-5并说明）\n- 推荐方案 + 为什么\n- 里程碑与验收点\n- 风险/回滚策略\n方案信息：<<<在此粘贴>>>`
+      },
+      {
+        title: "周报（结果导向）",
+        tags: ["周报","复盘","节奏"],
+        desc: "用结果/数据/问题/下周计划四段式输出。",
+        text: `请把以下工作记录整理成一份周报，要求：\n- 结论前置：本周最重要的3个成果放第一段\n- 每个成果用“目标-动作-结果-数据/证据”描述\n- 单独列“问题与阻塞（含需要谁支持）”\n- 下周计划用“优先级P0/P1/P2”排序\n输入：<<<在此粘贴>>>`
+      },
+      {
+        title: "OKR 拆解（可执行）",
+        tags: ["OKR","拆解","任务"],
+        desc: "把目标拆成量化 KR 与动作项。",
+        text: `请把目标“<<<目标>>>”拆解为OKR，要求：\n- O：一句话\n- KR：3-5个，可量化、有截止时间\n- 每个KR对应：关键动作（3-6条）/负责人/节奏（周/双周）\n- 风险与依赖\n背景：<<<在此粘贴>>>`
+      },
+      {
+        title: "台账字段设计（可统计）",
+        tags: ["台账","字段","口径"],
+        desc: "把台账设计成可维护、可统计、可追踪。",
+        text: `请为“<<<业务/项目台账>>>”设计一份表格字段方案，包含：\n- 字段名/类型/示例值/是否必填/说明\n- 建议的枚举值（如状态、优先级）\n- 3个核心指标的统计口径\n- 3条数据质量校验规则\n约束：<<<在此粘贴>>>`
+      },
+      {
+        title: "PPT 页内精炼（标题=结论）",
+        tags: ["PPT","精炼","表达"],
+        desc: "把段落改成要点，标题用结论句。",
+        text: `请把以下内容改写为适合PPT的一页，要求：\n- 标题是一句结论（不超过18字）\n- 要点3-5条，每条不超过16字\n- 给出1个建议图表（柱状/折线/漏斗/对比）\n原文：<<<在此粘贴>>>`
+      }
+    ];
+
+    const mailTemplates = [
+      {
+        title: "向上同步（结论前置）",
+        tags: ["向上汇报","结论","资源"],
+        desc: "让领导快速判断：要不要介入、要不要资源。",
+        text: `主题：<<<项目/事项>>> 进展同步（需确认/需资源）\n\n结论：<<<一句话结论>>>。\n\n进展：\n1) <<<成果1（含数据/证据）>>>\n2) <<<成果2>>>\n\n风险/阻塞：\n- <<<风险点>>>（影响：<<<影响>>>）\n\n需要你确认/支持：\n- <<<决策点/资源>>>（截止：<<<时间>>>）\n\n下一步：\n- <<<动作与负责人>>>`
+      },
+      {
+        title: "跨部门推进（明确行动项）",
+        tags: ["跨部门","行动项","截止"],
+        desc: "把协作请求写成可执行动作清单。",
+        text: `主题：<<<事项>>> 协作请求（请于<<<时间>>>前反馈）\n\n背景：<<<2-3句说明背景>>>。\n\n本次需要贵方支持：\n- 动作：<<<具体要做什么>>>\n- 输出：<<<产出物格式/链接>>>\n- 截止：<<<时间>>>\n- 验收：<<<如何判断完成>>> \n\n我方配合：<<<我方能提供的资料/接口/人>>>。\n\n如有疑问可安排10分钟快速对齐。谢谢。`
+      },
+      {
+        title: "会议后跟进（行动项落地）",
+        tags: ["会议跟进","行动项","确认"],
+        desc: "把会议结论固化为待办，避免“说完就算”。",
+        text: `主题：<<<会议主题>>> 纪要与行动项（请确认）\n\n纪要要点：\n- <<<要点1>>>\n- <<<要点2>>>\n\n行动项：\n1) <<<行动1>>>｜负责人：<<<人>>>｜截止：<<<时间>>>｜验收：<<<标准>>>\n2) <<<行动2>>>｜负责人：<<<人>>>｜截止：<<<时间>>>｜验收：<<<标准>>>\n\n如有异议请在<<<时间>>>前回复；无回复默认认可。`
+      }
+    ];
+
+    const state = {
+      cat: "全部",
+      q: "",
+      favOnly: false,
+      favs: new Set()
+    };
+
+    const el = {
+      search: document.getElementById("search"),
+      toggleFav: document.getElementById("toggleFav"),
+      goHost: document.getElementById("goHost"),
+      backTop: document.getElementById("backTop"),
+      toast: document.getElementById("toast"),
+      year: document.getElementById("year"),
+
+      catCount: document.getElementById("catCount"),
+      toolCount: document.getElementById("toolCount"),
+      favCount: document.getElementById("favCount"),
+      activeCat: document.getElementById("activeCat"),
+      matchCount: document.getElementById("matchCount"),
+      viewLabel: document.getElementById("viewLabel"),
+
+      quickTools: document.getElementById("quickTools"),
+      catList: document.getElementById("catList"),
+      catTabs: document.getElementById("catTabs"),
+      toolGrid: document.getElementById("toolGrid"),
+
+      spotGrid: document.getElementById("spotGrid"),
+      spotDesc: document.getElementById("spotDesc"),
+      spotHint: document.getElementById("spotHint"),
+
+      tmplGrid: document.getElementById("tmplGrid"),
+      mailGrid: document.getElementById("mailGrid"),
+
+      disclaimer: document.getElementById("disclaimer"),
+      privacy: document.getElementById("privacy")
+    };
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function toast(msg){
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.toast.classList.remove("show"), 1600);
+    }
+
+    function track(node){
+      const ev = node?.dataset?.event;
+      if(!ev) return;
+      window.__events = window.__events || [];
+      window.__events.push({ event: ev, ts: Date.now() });
+    }
+
+    function normalize(s){return (s || "").toLowerCase().trim();}
+
+    function loadFavs(){
+      try{
+        const raw = localStorage.getItem(LS_FAV);
+        if(!raw) return;
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) state.favs = new Set(arr);
+      }catch(_){}
+    }
+    function saveFavs(){
+      localStorage.setItem(LS_FAV, JSON.stringify(Array.from(state.favs)));
+      updateCounts();
+    }
+    function loadRecents(){
+      try{
+        const raw = localStorage.getItem(LS_RECENT);
+        if(!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.filter(Boolean) : [];
+      }catch(_){return [];}
+    }
+    function saveRecents(list){
+      try{
+        localStorage.setItem(LS_RECENT, JSON.stringify(list.slice(0, 12)));
+      }catch(_){}
+    }
+    function pushRecent(name){
+      if(!name) return;
+      const list = loadRecents();
+      const next = [name, ...list.filter(x => x !== name)].slice(0, 12);
+      saveRecents(next);
+    }
+
+    function matches(item, q){
+      if(!q) return true;
+      const hay = [item.name, item.desc, item.cat, ...(item.tags || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function visible(item){
+      if(state.cat !== "全部" && item.cat !== state.cat) return false;
+      if(state.favOnly && !state.favs.has(item.name)) return false;
+      if(!matches(item, state.q)) return false;
+      return true;
+    }
+
+    function getCategories(){
+      const set = new Set(tools.map(t => t.cat));
+      return ["全部", ...Array.from(set).sort((a,b)=>a.localeCompare(b, "zh-Hans-CN"))];
+    }
+
+    function iconSvg(cat){
+      const common = {
+        "对话/助手": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H11l-4 3v-3H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        "知识库/文档": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M7 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "协作/团队": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0" stroke="currentColor" stroke-width="2"/><path d="M4 20a6 6 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "会议/纪要": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="2"/><path d="M17 10.5 21 8v8l-4-2.5v-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        "写作/文档": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M9 8h8M9 12h8M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "表格/数据": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M10 4v16" stroke="currentColor" stroke-width="2" opacity=".85"/></svg>`,
+        "PPT/汇报": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v10H4V5Z" stroke="currentColor" stroke-width="2"/><path d="M8 19h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 15v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "设计/图片": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor" opacity=".9"/><path d="M4 16l4-4 4 4 3-3 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        "自动化/流程": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h10v10H7V7Z" stroke="currentColor" stroke-width="2"/><path d="M4 12h3m10 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "表单/收集": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "PDF/扫描": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l3 3v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        "时间/任务": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="2"/><path d="M12 7v6l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "文件/资料": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`
+      };
+      return common[cat] || `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    function toolIconSvg(name){
+      const map = {
+        "ChatGPT": iconSvg("对话/助手"),
+        "Kimi": iconSvg("对话/助手"),
+        "DeepSeek": iconSvg("对话/助手"),
+        "通义千问": iconSvg("对话/助手"),
+        "文心一言": iconSvg("对话/助手"),
+        "豆包": iconSvg("对话/助手"),
+        "腾讯元宝": iconSvg("对话/助手"),
+        "夸克AI": iconSvg("对话/助手"),
+        "Perplexity": iconSvg("对话/助手"),
+        "Gemini": iconSvg("对话/助手"),
+        "Poe": iconSvg("对话/助手"),
+
+        "Notion AI": iconSvg("知识库/文档"),
+        "Notion": iconSvg("知识库/文档"),
+        "Confluence": iconSvg("知识库/文档"),
+        "Obsidian": iconSvg("知识库/文档"),
+
+        "飞书文档": iconSvg("协作/团队"),
+        "钉钉": iconSvg("协作/团队"),
+        "企业微信": iconSvg("协作/团队"),
+        "Slack": iconSvg("协作/团队"),
+        "Microsoft Teams": iconSvg("协作/团队"),
+        "Miro": iconSvg("协作/团队"),
+        "XMind": iconSvg("协作/团队"),
+        "ProcessOn": iconSvg("协作/团队"),
+        "Excalidraw": iconSvg("协作/团队"),
+
+        "腾讯会议": iconSvg("会议/纪要"),
+        "Zoom": iconSvg("会议/纪要"),
+        "Google Meet": iconSvg("会议/纪要"),
+        "Otter.ai": iconSvg("会议/纪要"),
+        "Fireflies.ai": iconSvg("会议/纪要"),
+        "Whisper": iconSvg("会议/纪要"),
+
+        "Microsoft Word": iconSvg("写作/文档"),
+        "Google Docs": iconSvg("写作/文档"),
+        "WPS": iconSvg("写作/文档"),
+        "Grammarly": iconSvg("写作/文档"),
+        "QuillBot": iconSvg("写作/文档"),
+        "Hemingway": iconSvg("写作/文档"),
+
+        "Microsoft Excel": iconSvg("表格/数据"),
+        "Google Sheets": iconSvg("表格/数据"),
+        "Airtable": iconSvg("表格/数据"),
+        "Lark Base": iconSvg("表格/数据"),
+        "Power BI": iconSvg("表格/数据"),
+        "Looker Studio": iconSvg("表格/数据"),
+        "Metabase": iconSvg("表格/数据"),
+
+        "Microsoft PowerPoint": iconSvg("PPT/汇报"),
+        "Google Slides": iconSvg("PPT/汇报"),
+        "Gamma": iconSvg("PPT/汇报"),
+        "Tome": iconSvg("PPT/汇报"),
+
+        "Canva": iconSvg("设计/图片"),
+        "Figma": iconSvg("设计/图片"),
+        "Remove.bg": iconSvg("设计/图片"),
+        "Midjourney": iconSvg("设计/图片"),
+
+        "n8n": iconSvg("自动化/流程"),
+        "Zapier": iconSvg("自动化/流程"),
+        "Make": iconSvg("自动化/流程"),
+        "IFTTT": iconSvg("自动化/流程"),
+        "Dify": iconSvg("自动化/流程"),
+
+        "Tally": iconSvg("表单/收集"),
+        "Typeform": iconSvg("表单/收集"),
+        "Calendly": iconSvg("表单/收集"),
+
+        "Adobe Acrobat": iconSvg("PDF/扫描"),
+        "Smallpdf": iconSvg("PDF/扫描"),
+        "iLovePDF": iconSvg("PDF/扫描"),
+        "DocuSign": iconSvg("PDF/扫描"),
+
+        "Todoist": iconSvg("时间/任务"),
+        "Trello": iconSvg("时间/任务"),
+        "Asana": iconSvg("时间/任务"),
+        "Jira": iconSvg("时间/任务"),
+        "Notion Calendar": iconSvg("时间/任务"),
+
+        "Google Drive": iconSvg("文件/资料"),
+        "OneDrive": iconSvg("文件/资料"),
+        "Dropbox": iconSvg("文件/资料")
+      };
+      return map[name] || `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    function toolIconHtml(tool){
+      if(tool?.icon){
+        return `<img src="${escapeHtml(tool.icon)}" alt="${escapeHtml(tool.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-icon-name="${escapeHtml(tool.name)}" />`;
+      }
+      return toolIconSvg(tool?.name || "");
+    }
+
+    function attachIconFallback(root){
+      if(!root) return;
+      root.querySelectorAll("img[data-icon-name]").forEach(img => {
+        img.addEventListener("error", () => {
+          const name = img.getAttribute("data-icon-name") || "";
+          const wrap = img.parentElement;
+          if(!wrap) return;
+          wrap.innerHTML = toolIconSvg(name);
+        }, { once: true });
+      });
+    }
+
+    function updateCounts(filtered){
+      const categories = getCategories();
+      el.catCount.textContent = String(Math.max(0, categories.length - 1));
+      el.toolCount.textContent = String(tools.length);
+      el.favCount.textContent = String(state.favs.size);
+      el.activeCat.textContent = state.cat;
+      el.viewLabel.textContent = state.favOnly ? "收藏" : "全部";
+      if(typeof filtered === "number") el.matchCount.textContent = String(filtered);
+    }
+
+    function setCategory(cat){
+      state.cat = cat;
+      renderCats();
+      renderTools();
+      toast("已切换分类");
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("已复制");
+      }catch(_){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast("已复制");
+      }
+    }
+
+    function renderQuick(){
+      el.quickTools.innerHTML = quickTasks.map(x => `
+        <button class="qtool" type="button" data-qt="1" data-cat="${escapeHtml(x.cat)}" data-q="${escapeHtml(x.q)}" data-event="oa3_quick_${escapeHtml(x.name)}" aria-label="${escapeHtml(x.name)}">
+          <span class="qico">${iconSvg(x.cat)}</span>
+          <span class="qname">${escapeHtml(x.name)}</span>
+        </button>
+      `).join("");
+      el.quickTools.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qt]");
+        if(!btn) return;
+        track(btn);
+        const cat = btn.getAttribute("data-cat") || "";
+        const q = btn.getAttribute("data-q") || "";
+        if(cat) state.cat = cat;
+        if(typeof q === "string") { state.q = normalize(q); el.search.value = q; }
+        renderCats();
+        renderTools();
+      });
+    }
+
+    function renderCats(){
+      const cats = getCategories();
+
+      el.catTabs.innerHTML = cats.map(cat => {
+        const active = cat === state.cat ? "active" : "";
+        return `<button class="tab ${active}" type="button" role="tab" aria-selected="${active ? "true" : "false"}" data-cat="${escapeHtml(cat)}" data-event="oa3_tab_${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join("");
+
+      const counts = {};
+      for(const t of tools){counts[t.cat] = (counts[t.cat] || 0) + 1;}
+
+      const listCats = cats.filter(x => x !== "全部");
+      el.catList.innerHTML = listCats.map(cat => {
+        const active = cat === state.cat ? "active" : "";
+        const n = counts[cat] || 0;
+        return `
+          <div class="cat-item ${active}" role="button" tabindex="0" data-cat="${escapeHtml(cat)}" data-event="oa3_cat_${escapeHtml(cat)}" aria-label="${escapeHtml(cat)}">
+            <div class="cat-left">
+              <span class="cat-badge">${iconSvg(cat)}</span>
+              <span class="cat-name">${escapeHtml(cat)}</span>
+            </div>
+            <span class="cat-num">${n}</span>
+          </div>
+        `;
+      }).join("");
+
+      el.catTabs.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const cat = e.currentTarget.getAttribute("data-cat");
+          if(!cat) return;
+          setCategory(cat);
+        });
+      });
+      el.catList.querySelectorAll("[data-cat]").forEach(item => {
+        item.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const cat = e.currentTarget.getAttribute("data-cat");
+          if(!cat) return;
+          setCategory(cat);
+        });
+        item.addEventListener("keydown", (e) => {
+          if(e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          item.click();
+        });
+      });
+    }
+
+    function renderSpot(mode){
+      const prefer = [
+        "ChatGPT","Kimi","Notion AI","飞书文档","WPS","Microsoft Excel","Gamma","腾讯会议",
+        "Otter.ai","Fireflies.ai","n8n","Zapier","Adobe Acrobat","Todoist"
+      ];
+
+      let list = [];
+      if(mode === "recent"){
+        const rec = loadRecents();
+        list = rec.map(n => tools.find(t => t.name === n)).filter(Boolean);
+        el.spotDesc.textContent = "最近打开的工具（只保存在本地）。";
+        el.spotHint.textContent = list.length ? "" : "暂无最近使用记录。打开任意工具后，这里会出现。";
+      }else{
+        const picked = [];
+        for(const n of prefer){
+          const t = tools.find(x => x.name === n);
+          if(t) picked.push(t);
+        }
+        for(const t of tools){
+          if(!picked.some(x => x.name === t.name)) picked.push(t);
+        }
+        list = picked.slice(0, 9);
+        el.spotDesc.textContent = "常用入口（置顶）+ 全量工具库（下方）。";
+        el.spotHint.textContent = "";
+      }
+
+      el.spotGrid.innerHTML = list.map(t => `
+        <a class="spot-card" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" data-event="oa3_spot_open_${escapeHtml(t.name)}" data-tool="${escapeHtml(t.name)}" aria-label="${escapeHtml(t.name)}">
+          <span class="sico">${toolIconHtml(t)}</span>
+          <span class="stext">
+            <span class="sname">${escapeHtml(t.name)}</span>
+            <span class="ssub">${escapeHtml(t.desc || "")}</span>
+          </span>
+        </a>
+      `).join("");
+      attachIconFallback(el.spotGrid);
+      el.spotGrid.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-tool") || "";
+          pushRecent(name);
+        });
+      });
+    }
+
+    function renderTools(){
+      const list = tools.filter(visible);
+      updateCounts(list.length);
+
+      if(list.length === 0){
+        el.toolGrid.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1">
+            <div class="card-head">
+              <div>
+                <h3 class="ctitle">没有匹配结果</h3>
+                <p class="cdesc">试试切换分类、精简关键词，或关闭“只看收藏”。</p>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="mini primary" type="button" id="reset" data-event="oa3_reset">重置筛选</button>
+              <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_empty_1bgp">看看部署方案</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("reset").addEventListener("click", (e) => {
+          track(e.currentTarget);
+          state.cat = "全部";
+          state.q = "";
+          state.favOnly = false;
+          el.search.value = "";
+          el.toggleFav.textContent = "只看收藏";
+          renderCats();
+          renderTools();
+          toast("已重置");
+        });
+        return;
+      }
+
+      const nodes = [];
+      const insertAt = Math.min(9, list.length);
+      list.forEach((t, idx) => {
+        if(idx === insertAt){
+          nodes.push(`
+            <div class="feed">
+              <div class="feed-inner">
+                <div class="feed-title">信息流推荐：1bgp.com 服务器</div>
+                <div class="feed-desc">适合部署内部工具、知识库、数据看板与自动化任务。云/物理机可选，按需扩容，快速上线。</div>
+                <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+                  <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_ad_primary">查看配置</a>
+                  <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="oa3_ad_secondary">进入官网</a>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+        const fav = state.favs.has(t.name);
+        nodes.push(`
+          <article class="card" data-name="${escapeHtml(t.name)}" data-cat="${escapeHtml(t.cat)}">
+            <div class="card-head">
+              <div>
+                <h3 class="ctitle">${escapeHtml(t.name)}</h3>
+                <p class="cdesc">${escapeHtml(t.desc)}</p>
+              </div>
+              <button class="star" type="button" aria-label="收藏" aria-pressed="${fav ? "true" : "false"}" data-fav="${escapeHtml(t.name)}" data-event="oa3_fav_toggle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 17.3 6.2 20.6l1.1-6.6L2.6 9.7l6.6-1 2.8-6 2.8 6 6.6 1-4.7 4.3 1.1 6.6L12 17.3Z" stroke="currentColor" stroke-width="2" opacity="${fav ? "1" : ".7"}" fill="${fav ? "rgba(37,99,235,.14)" : "transparent"}"/>
+                </svg>
+              </button>
+            </div>
+            <div class="tags">
+              <span class="tag">${escapeHtml(t.cat)}</span>
+              ${(t.tags || []).slice(0,3).map(x => `<span class="tag">${escapeHtml(x)}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <a class="mini primary" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" data-event="oa3_tool_open" data-tool="${escapeHtml(t.name)}">打开</a>
+              <button class="mini" type="button" data-event="oa3_tool_copy" data-copy="${escapeHtml(t.name)}｜${escapeHtml(t.url)}">复制链接</button>
+            </div>
+          </article>
+        `);
+      });
+      el.toolGrid.innerHTML = nodes.join("");
+
+      el.toolGrid.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-fav") || "";
+          if(!name) return;
+          if(state.favs.has(name)) state.favs.delete(name);
+          else state.favs.add(name);
+          saveFavs();
+          renderTools();
+          toast(state.favs.has(name) ? "已收藏" : "已取消收藏");
+        });
+      });
+
+      el.toolGrid.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const text = e.currentTarget.getAttribute("data-copy") || "";
+          copyText(text);
+        });
+      });
+
+      el.toolGrid.querySelectorAll('a[data-event="oa3_tool_open"]').forEach(a => {
+        a.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-tool") || "";
+          pushRecent(name);
+        });
+      });
+
+      el.toolGrid.querySelectorAll('[data-event^="oa3_ad_"]').forEach(a => {
+        a.addEventListener("click", (e) => track(e.currentTarget));
+      });
+    }
+
+    function renderTemplateGrid(list, root, prefix){
+      if(!root) return;
+      root.innerHTML = list.map((x) => `
+        <article class="tmpl-card">
+          <h3 class="tmpl-title">${escapeHtml(x.title)}</h3>
+          <p class="tmpl-desc">${escapeHtml(x.desc)}</p>
+          <div class="tags">
+            ${(x.tags || []).slice(0,4).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="tmpl-actions">
+            <button class="mini primary" type="button" data-event="${prefix}_copy" data-copy="${escapeHtml(x.text)}">复制模板</button>
+            <button class="mini" type="button" data-event="${prefix}_fill" data-fill="${escapeHtml(x.title)}">用于搜索</button>
+          </div>
+        </article>
+      `).join("");
+
+      root.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const text = e.currentTarget.getAttribute("data-copy") || "";
+          copyText(text);
+        });
+      });
+      root.querySelectorAll("[data-fill]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const q = e.currentTarget.getAttribute("data-fill") || "";
+          el.search.value = q;
+          state.q = normalize(q);
+          renderTools();
+          toast("已填入搜索框");
+        });
+      });
+    }
+
+    function init(){
+      loadFavs();
+      el.year.textContent = String(new Date().getFullYear());
+
+      renderQuick();
+      renderCats();
+      renderTools();
+      renderSpot("spot");
+      renderTemplateGrid(templates, el.tmplGrid, "oa3_tmpl");
+      renderTemplateGrid(mailTemplates, el.mailGrid, "oa3_mail");
+
+      const spotTabs = document.querySelectorAll("[data-spot]");
+      spotTabs.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const mode = e.currentTarget.getAttribute("data-spot") || "spot";
+          spotTabs.forEach(x => {
+            const active = x === e.currentTarget;
+            x.classList.toggle("active", active);
+            x.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderSpot(mode);
+        });
+      });
+
+      el.search.addEventListener("input", () => {
+        state.q = normalize(el.search.value);
+        renderTools();
+      });
+
+      el.toggleFav.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        state.favOnly = !state.favOnly;
+        el.toggleFav.textContent = state.favOnly ? "显示全部" : "只看收藏";
+        renderTools();
+        toast(state.favOnly ? "仅显示收藏" : "显示全部");
+      });
+
+      el.goHost.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        window.open("https://www.1bgp.com/", "_blank", "noopener,noreferrer");
+      });
+
+      el.backTop.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.disclaimer.addEventListener("click", (e) => {
+        e.preventDefault();
+        track(e.currentTarget);
+        toast("使用说明：本站为工具入口整理，内容仅供参考，请自行判断适用性。");
+      });
+
+      el.privacy.addEventListener("click", (e) => {
+        e.preventDefault();
+        track(e.currentTarget);
+        toast("隐私说明：收藏/最近使用仅保存在当前浏览器本地，不会上传。");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
